@@ -18,6 +18,7 @@ import { categories, photo, products, projects, services } from "./data";
 const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
 const whatsappUrl = (message: string) =>
   `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+const basinFormEndpoint = import.meta.env.VITE_BASIN_FORM_ENDPOINT?.trim() ?? "";
 const enquiryCategories = Array.from(new Set([
   ...categories.slice(1),
   "Bespoke Furniture",
@@ -28,19 +29,19 @@ const enquiryCategories = Array.from(new Set([
   "Something else",
 ]));
 const routeMetadata: Record<string, { title: string; description: string }> = {
-  "/": { title: "Aaranya — Crafted for the way you live", description: "Thoughtfully made furniture and custom woodworking for modern living. Designed and crafted in Mohali, Punjab." },
-  "/collections": { title: "Furniture Collection — Aaranya", description: "Explore made-to-order beds, wardrobes, dining tables, kitchens and custom furniture from Aaranya, Mohali." },
-  "/design": { title: "Custom Furniture Design — Aaranya", description: "Plan a custom furniture piece around your dimensions, materials, finish and room. Start a design enquiry with Aaranya." },
-  "/services": { title: "Furniture & Woodwork Services — Aaranya", description: "Custom furniture, modular kitchens, wardrobes, interiors, commercial furniture, and restoration in Mohali." },
-  "/projects": { title: "Project Journal — Aaranya", description: "Explore illustrative furniture and interior design references from Aaranya, based in Mohali, Punjab." },
-  "/about": { title: "Our Story — Aaranya Furniture", description: "A family woodworking craft meets a fresh approach to furniture design in Mohali, Punjab." },
-  "/contact": { title: "Request a Furniture Quote — Aaranya", description: "Tell Aaranya about your furniture or woodworking project and request a quote in Mohali, Punjab." },
+  "/": { title: "Gurdev & Grandsons — Crafted for the way you live", description: "Thoughtfully made furniture and custom woodworking for modern living. Designed and crafted in Mohali, Punjab." },
+  "/collections": { title: "Furniture Collection — Gurdev & Grandsons", description: "Explore made-to-order beds, wardrobes, dining tables, kitchens and custom furniture from Gurdev & Grandsons, Mohali." },
+  "/design": { title: "Custom Furniture Design — Gurdev & Grandsons", description: "Plan a custom furniture piece around your dimensions, materials, finish and room. Start a design enquiry with Gurdev & Grandsons." },
+  "/services": { title: "Furniture & Woodwork Services — Gurdev & Grandsons", description: "Custom furniture, modular kitchens, wardrobes, interiors, commercial furniture, and restoration in Mohali." },
+  "/projects": { title: "Project Journal — Gurdev & Grandsons", description: "Explore illustrative furniture and interior design references from Gurdev & Grandsons, based in Mohali, Punjab." },
+  "/about": { title: "Our Story — Gurdev & Grandsons Furniture", description: "A family woodworking craft meets a fresh approach to furniture design in Mohali, Punjab." },
+  "/contact": { title: "Request a Furniture Quote — Gurdev & Grandsons", description: "Tell Gurdev & Grandsons about your furniture or woodworking project and request a quote in Mohali, Punjab." },
 };
 
 function usePageTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    const metadata = routeMetadata[pathname] ?? { title: "Page not found — Aaranya", description: "Explore thoughtfully made furniture and custom woodworking from Aaranya, Mohali." };
+    const metadata = routeMetadata[pathname] ?? { title: "Page not found — Gurdev & Grandsons", description: "Explore thoughtfully made furniture and custom woodworking from Gurdev & Grandsons, Mohali." };
     document.title = metadata.title;
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (description) description.content = metadata.description;
@@ -70,8 +71,8 @@ function Header() {
   return (
     <header className={`site-header ${scrolled || open ? "header-solid" : ""}`}>
       <div className="header-inner">
-        <Link className="wordmark" to="/" aria-label="Aaranya home">
-          <span className="wordmark-main">aaranya</span>
+        <Link className="wordmark" to="/" aria-label="Gurdev & Grandsons home">
+          <span className="wordmark-main">Gurdev &amp; Grandsons</span>
           <span className="wordmark-sub">FURNITURE · MOHALI</span>
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
@@ -104,26 +105,26 @@ function Footer() {
     <footer className="footer">
       <div className="footer-top">
         <div className="footer-intro">
-          <span className="eyebrow">Aaranya · Mohali, Punjab</span>
+          <span className="eyebrow">Gurdev &amp; Grandsons · Mohali, Punjab</span>
           <h2>Make room for<br /><em>something lasting.</em></h2>
           <Link className="button button-light" to="/contact">Tell us what you have in mind <ArrowRight size={16} /></Link>
         </div>
         <div className="footer-links">
           <div><span className="footer-label">Explore</span><Link to="/collections">Furniture</Link><Link to="/services">Our services</Link><Link to="/projects">Selected work</Link><Link to="/about">Our story</Link></div>
-          <div><span className="footer-label">Get in touch</span><Link to="/contact">Request a quote</Link><Link to="/design">Design your piece</Link><a href={whatsappUrl("Hello Aaranya, I'd like to enquire about a furniture project.")} target="_blank" rel="noreferrer">WhatsApp us ↗</a><span>Mohali, Punjab, India</span></div>
+          <div><span className="footer-label">Get in touch</span><Link to="/contact">Request a quote</Link><Link to="/design">Design your piece</Link><a href={whatsappUrl("Hello Gurdev & Grandsons, I'd like to enquire about a furniture project.")} target="_blank" rel="noreferrer">WhatsApp us ↗</a><span>Mohali, Punjab, India</span></div>
         </div>
       </div>
       <div className="footer-bottom">
-        <Link className="wordmark footer-mark" to="/"><span className="wordmark-main">aaranya</span><span className="wordmark-sub">FURNITURE · MOHALI</span></Link>
+        <Link className="wordmark footer-mark" to="/"><span className="wordmark-main">Gurdev &amp; Grandsons</span><span className="wordmark-sub">FURNITURE · MOHALI</span></Link>
         <span>Crafted with Experience. Designed for Modern Living.</span>
-        <span>© {new Date().getFullYear()} Aaranya. <span className="placeholder-note">Brand name is a working placeholder.</span></span>
+        <span>© {new Date().getFullYear()} Gurdev &amp; Grandsons.</span>
       </div>
     </footer>
   );
 }
 
 function PageShell({ children }: { children: ReactNode }) {
-  return <><Header /><main>{children}</main><Footer /><a className="whatsapp-float" href={whatsappUrl("Hello Aaranya, I'd like to talk about a furniture project.")} target="_blank" rel="noreferrer" aria-label="Enquire on WhatsApp"><span className="wa-dot" /> Let’s talk</a></>;
+  return <><Header /><main>{children}</main><Footer /><a className="whatsapp-float" href={whatsappUrl("Hello Gurdev & Grandsons, I'd like to talk about a furniture project.")} target="_blank" rel="noreferrer" aria-label="Enquire on WhatsApp"><span className="wa-dot" /> Let’s talk</a></>;
 }
 
 function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -249,6 +250,7 @@ function Collections() {
 function EnquiryForm({ custom = false }: { custom?: boolean }) {
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const location = useLocation();
   const state = location.state as { category?: string; product?: string } | null;
   const [category, setCategory] = useState(state?.category ?? "");
@@ -262,14 +264,33 @@ function EnquiryForm({ custom = false }: { custom?: boolean }) {
       phoneInput.setCustomValidity(validPhone ? "" : "Enter a valid phone number.");
     }
     if (!form.reportValidity()) return;
+    if (!basinFormEndpoint) {
+      setSubmitError("The enquiry form is not connected yet. Please contact us on WhatsApp instead.");
+      return;
+    }
+
     setLoading(true);
-    await new Promise((resolve) => window.setTimeout(resolve, 650));
-    setLoading(false);
-    setSent(true);
-    form.reset();
+    setSubmitError("");
+    try {
+      const response = await fetch(basinFormEndpoint, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+      if (!response.ok) {
+        throw new Error(`Basin returned HTTP ${response.status}.`);
+      }
+      setSent(true);
+      form.reset();
+    } catch (error) {
+      console.error("Basin enquiry submission failed.", error);
+      setSubmitError("We couldn't send your enquiry. Your details are still here—please try again or contact us on WhatsApp.");
+    } finally {
+      setLoading(false);
+    }
   }
 
-  if (sent) return <div className="form-success" role="status"><span className="success-icon"><Check size={20} /></span><span className="eyebrow">Enquiry ready</span><h2>Thank you for<br /><em>starting a conversation.</em></h2><p>This demo form isn’t connected to an inbox yet. Please use WhatsApp to reach the team, or connect a form service before launch.</p><a className="button button-dark" href={whatsappUrl("Hello Aaranya, I'd like to discuss a furniture project.")} target="_blank" rel="noreferrer">Continue on WhatsApp <ArrowRight size={15} /></a></div>;
+  if (sent) return <div className="form-success" role="status"><span className="success-icon"><Check size={20} /></span><span className="eyebrow">Enquiry received</span><h2>Thank you for<br /><em>starting a conversation.</em></h2><p>Your enquiry has been sent to Gurdev &amp; Grandsons. The team will be in touch soon.</p><a className="button button-dark" href={whatsappUrl("Hello Gurdev & Grandsons, I'd like to discuss a furniture project.")} target="_blank" rel="noreferrer">Continue on WhatsApp <ArrowRight size={15} /></a></div>;
 
   return <form className="enquiry-form" onSubmit={submit}>
     {state?.product && <div className="form-prefill"><span>Enquiring about</span><strong>{state.product}</strong></div>}
@@ -282,9 +303,10 @@ function EnquiryForm({ custom = false }: { custom?: boolean }) {
       <label>Approximate budget <span className="select-wrap"><select name="budget" defaultValue=""><option value="" disabled>Choose a range</option><option>Under ₹50,000</option><option>₹50,000 – ₹1 lakh</option><option>₹1 – 3 lakh</option><option>₹3 – 5 lakh</option><option>₹5 lakh and above</option><option>Still figuring it out</option></select><ChevronDown size={16} /></span></label>
       {custom && <><label>Approximate dimensions <input name="dimensions" placeholder="e.g. 180 cm wide, 90 cm high" /></label><label>Material preference <span className="select-wrap"><select name="material" defaultValue=""><option value="">Open to suggestions</option><option>Solid wood</option><option>Wood veneer</option><option>Engineered wood</option><option>Not sure yet</option></select><ChevronDown size={16} /></span></label></>}
       <label className="form-full">Tell us a little about your project <textarea name="description" rows={4} placeholder="What are you hoping to make? Any details, ideas or little must-haves…" required /></label>
-      <label className="upload-field form-full"><span className="upload-label">Have a room photo or reference?</span><span className="upload-control"><input name="references" type="file" accept="image/*" multiple onChange={(event) => { const input = event.currentTarget; const files = Array.from(input.files ?? []); const invalid = files.find((file) => !file.type.startsWith("image/") || file.size > 10 * 1024 * 1024); input.setCustomValidity(invalid ? `${invalid.name} must be an image under 10 MB.` : ""); }} /><span>Choose images <span className="upload-hint">JPG, PNG or WebP · up to 10 MB each</span></span></span><span className="upload-help">Sharing a reference is optional. We’ll use it only to understand your project.</span></label>
+      <label className="upload-field form-full"><span className="upload-label">Have a room photo or reference?</span><span className="upload-control"><input name="attachments[]" type="file" accept="image/*" multiple onChange={(event) => { const input = event.currentTarget; const files = Array.from(input.files ?? []); const invalid = files.find((file) => !file.type.startsWith("image/") || file.size > 10 * 1024 * 1024); input.setCustomValidity(invalid ? `${invalid.name} must be an image under 10 MB.` : ""); }} /><span>Choose images <span className="upload-hint">JPG, PNG or WebP · up to 10 MB each</span></span></span><span className="upload-help">Sharing a reference is optional. We’ll use it only to understand your project.</span></label>
     </div>
-    <div className="form-submit"><button className="button button-dark" type="submit" disabled={loading}>{loading ? <><span className="spinner" /> Sending enquiry…</> : <>Send your enquiry <ArrowRight size={16} /></>}</button><p>Prices are confirmed after discussing measurements, material choices and design details. This preview form does not transmit or store your information.</p></div>
+    <div className="form-submit"><button className="button button-dark" type="submit" disabled={loading}>{loading ? <><span className="spinner" /> Sending enquiry…</> : <>Send your enquiry <ArrowRight size={16} /> </>}</button><p>Prices are confirmed after discussing measurements, material choices and design details. Your enquiry and any reference images will be sent to Basin so the team can respond.</p></div>
+    {submitError && <p className="form-submit-error" role="alert">{submitError} <a href={whatsappUrl("Hello Gurdev & Grandsons, I'd like to discuss a furniture project.")} target="_blank" rel="noreferrer">Message us on WhatsApp.</a></p>}
   </form>;
 }
 
@@ -315,17 +337,17 @@ function Projects() {
   return <>
     <PageHero eyebrow="A glimpse of what’s possible" title="A place for" italic="good living." copy="Every project begins with a person and a place. Here are a few ideas for what yours might become." />
     <section className="portfolio-section section-wrap">
-      <div className="portfolio-note"><span className="eyebrow">Project journal · Mohali & beyond</span><p>These images are illustrative references, not commissioned Aaranya projects. We’ll add real project photography as it becomes available.</p></div>
+      <div className="portfolio-note"><span className="eyebrow">Project journal · Mohali & beyond</span><p>These images are illustrative references, not commissioned Gurdev & Grandsons projects. We’ll add real project photography as it becomes available.</p></div>
       <div className="filter-row portfolio-filters" role="group" aria-label="Filter projects">{filters.map((filter) => <button className={`filter-chip ${active === filter ? "selected" : ""}`} key={filter} onClick={() => setActive(filter)} aria-pressed={active === filter}>{filter}</button>)}</div>
       <div className="portfolio-grid">{visible.map((project, i) => <button className={`portfolio-card portfolio-${i % 3}`} key={project.title} onClick={() => setSelected(project)}><span className="portfolio-image"><Image id={project.image} alt={`${project.type} interior concept`} /><span className="image-arrow"><ArrowUpRightIcon /></span></span><span className="portfolio-meta"><span><span className="product-category">{project.type} · CONCEPT IMAGE</span><strong>{project.title}</strong></span><span>{project.location}</span></span></button>)}</div>
     </section>
-    <AnimatePresence>{selected && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(e) => { if (e.target === e.currentTarget) setSelected(null); }}><motion.div className="project-modal" role="dialog" aria-modal="true" aria-label={selected.title} initial={{ y: 20 }} animate={{ y: 0 }} exit={{ y: 20 }}><button className="modal-close" onClick={() => setSelected(null)} aria-label="Close project"><X size={20} /></button><Image id={selected.image} alt={`${selected.type} interior concept`} /><div><span className="eyebrow">{selected.type} · {selected.location} · CONCEPT IMAGE</span><h2>{selected.title}</h2><p>This image is an illustrative design reference, not a completed Aaranya commission. Your project will be shaped around your space, needs and material preferences.</p><Link className="button button-dark" to="/contact">Discuss your project <ArrowRight size={15} /></Link></div></motion.div></motion.div>}</AnimatePresence>
+    <AnimatePresence>{selected && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(e) => { if (e.target === e.currentTarget) setSelected(null); }}><motion.div className="project-modal" role="dialog" aria-modal="true" aria-label={selected.title} initial={{ y: 20 }} animate={{ y: 0 }} exit={{ y: 20 }}><button className="modal-close" onClick={() => setSelected(null)} aria-label="Close project"><X size={20} /></button><Image id={selected.image} alt={`${selected.type} interior concept`} /><div><span className="eyebrow">{selected.type} · {selected.location} · CONCEPT IMAGE</span><h2>{selected.title}</h2><p>This image is an illustrative design reference, not a completed Gurdev & Grandsons commission. Your project will be shaped around your space, needs and material preferences.</p><Link className="button button-dark" to="/contact">Discuss your project <ArrowRight size={15} /></Link></div></motion.div></motion.div>}</AnimatePresence>
   </>;
 }
 
 function About() {
   return <>
-    <PageHero eyebrow="A little about us" title="A family craft," italic="a fresh perspective." copy="Aaranya is a working brand concept for a family-led carpentry business in Mohali, Punjab. The craft is real; this story is ready for your details." image="photo-1600210491892-03d54c0aaf87" />
+    <PageHero eyebrow="A little about us" title="A family craft," italic="a fresh perspective." copy="Gurdev & Grandsons is a family-led carpentry business in Mohali, Punjab. The craft is real; this story is ready for your details." image="photo-1600210491892-03d54c0aaf87" />
     <section className="about-story section-wrap"><div className="about-story-image"><Image id="photo-1600607687939-ce8a6c25118c" alt="Natural wood textures in a contemporary home" /><span>THE WAY THINGS ARE MADE MATTERS</span></div><div className="about-story-copy"><span className="eyebrow">An old understanding, a new way of working</span><h2>Hands that know wood.<br /><em>Eyes on what’s next.</em></h2><p>There’s something you learn from working with wood over time: it rewards patience. Grain has a direction. A good fit is measured twice. The finishing touches matter.</p><p>We’re bringing that hands-on family craft into a more considered furniture experience: thoughtful design, clearer choices, and pieces made for how people live today.</p><p className="placeholder-note">Add the family’s verified story, names and experience here before launch.</p></div></section>
     <section className="values-section"><div className="values-title"><span className="eyebrow">What we believe</span><h2>Good furniture<br />should feel <em>right.</em></h2></div><div className="values-list">{[["Craft, without shortcuts", "Traditional woodworking knowledge and a genuine respect for the material."], ["Designed for real life", "Modern forms, useful details and choices that work for the way you live."], ["Made with you, not just for you", "An open, collaborative process from early sketch through final fit."], ["A relationship worth keeping", "Honest conversations, clear expectations and care for the piece beyond delivery."]].map(([title, detail], i) => <div className="value-item" key={title}><span>0{i + 1}</span><div><h3>{title}</h3><p>{detail}</p></div></div>)}</div></section>
     <section className="about-quote"><span className="eyebrow">Crafted with experience</span><h2>Designed for <em>modern living.</em></h2><Link className="button button-light" to="/contact">Come say hello <ArrowRight size={15} /></Link></section>
@@ -337,7 +359,7 @@ function Contact() {
   const state = location.state as { category?: string } | null;
   return <>
     <PageHero eyebrow="A good place to begin" title="Let’s talk about" italic="your space." copy="A room, a piece, or a small idea that’s been on your mind. We’d love to hear what you’re thinking." />
-    <section className="contact-layout section-wrap"><div className="contact-aside"><span className="eyebrow">An open invitation</span><h2>It starts with<br /><em>a conversation.</em></h2><p>Tell us a little about what you need. We’ll get back to you to talk through the details, materials and what might be possible.</p><div className="contact-detail"><span>COME FIND US</span><strong>Mohali, Punjab, India</strong><small>Workshop and studio address to be added before launch.</small></div><div className="contact-detail"><span>OR SAY HELLO ON WHATSAPP</span><a href={whatsappUrl("Hello Aaranya, I'd like to discuss a furniture project.")} target="_blank" rel="noreferrer">Open a WhatsApp conversation <ArrowRight size={14} /></a><small>Set the business WhatsApp number before launch.</small></div><div className="map-placeholder"><span className="map-pin">A</span><div><strong>MOHALI, PUNJAB</strong><span>Google Maps location to be added</span></div></div></div><div className="contact-form-panel">{state?.category && <div className="form-prefill"><span>Enquiring about</span><strong>{state.category}</strong></div>}<div className="form-heading"><span className="eyebrow">Request a quote</span><h2>Tell us what you <em>need.</em></h2><p>We’ll follow up to learn a little more. No commitment, just a conversation.</p></div><EnquiryForm /></div></section>
+    <section className="contact-layout section-wrap"><div className="contact-aside"><span className="eyebrow">An open invitation</span><h2>It starts with<br /><em>a conversation.</em></h2><p>Tell us a little about what you need. We’ll get back to you to talk through the details, materials and what might be possible.</p><div className="contact-detail"><span>COME FIND US</span><strong>Mohali, Punjab, India</strong><small>Workshop and studio address to be added before launch.</small></div><div className="contact-detail"><span>OR SAY HELLO ON WHATSAPP</span><a href={whatsappUrl("Hello Gurdev & Grandsons, I'd like to discuss a furniture project.")} target="_blank" rel="noreferrer">Open a WhatsApp conversation <ArrowRight size={14} /></a><small>Set the business WhatsApp number before launch.</small></div><div className="map-placeholder"><span className="map-pin">G</span><div><strong>MOHALI, PUNJAB</strong><span>Google Maps location to be added</span></div></div></div><div className="contact-form-panel">{state?.category && <div className="form-prefill"><span>Enquiring about</span><strong>{state.category}</strong></div>}<div className="form-heading"><span className="eyebrow">Request a quote</span><h2>Tell us what you <em>need.</em></h2><p>We’ll follow up to learn a little more. No commitment, just a conversation.</p></div><EnquiryForm /></div></section>
   </>;
 }
 
