@@ -36,6 +36,7 @@ const routeMetadata: Record<string, { title: string; description: string }> = {
   "/projects": { title: "Project Journal — Gurdev & Grandsons", description: "Explore illustrative furniture and interior design references from Gurdev & Grandsons, based in Mohali, Punjab." },
   "/about": { title: "Our Story — Gurdev & Grandsons Furniture", description: "A family woodworking craft meets a fresh approach to furniture design in Mohali, Punjab." },
   "/contact": { title: "Request a Furniture Quote — Gurdev & Grandsons", description: "Tell Gurdev & Grandsons about your furniture or woodworking project and request a quote in Mohali, Punjab." },
+  "/privacy-policy": { title: "Privacy Policy — Gurdev & Grandsons", description: "Learn how Gurdev & Grandsons handles information submitted through its furniture enquiry forms." },
 };
 
 function usePageTop() {
@@ -112,6 +113,7 @@ function Footer() {
         <div className="footer-links">
           <div><span className="footer-label">Explore</span><Link to="/collections">Furniture</Link><Link to="/services">Our services</Link><Link to="/projects">Selected work</Link><Link to="/about">Our story</Link></div>
           <div><span className="footer-label">Get in touch</span><Link to="/contact">Request a quote</Link><Link to="/design">Design your piece</Link><a href={whatsappUrl("Hello Gurdev & Grandsons, I'd like to enquire about a furniture project.")} target="_blank" rel="noreferrer">WhatsApp us ↗</a><span>Mohali, Punjab, India</span></div>
+          <div><span className="footer-label">Legal</span><Link to="/privacy-policy">Privacy Policy</Link></div>
         </div>
       </div>
       <div className="footer-bottom">
@@ -363,10 +365,29 @@ function Contact() {
   </>;
 }
 
+function PrivacyPolicy() {
+  return <>
+    <PageHero eyebrow="Your information, treated with care" title="Privacy" italic="policy." copy="This policy explains how Gurdev & Grandsons handles information you share when you enquire about our furniture and services." />
+    <section className="policy-content section-wrap">
+      <p className="policy-updated">Last updated: December 16, 2026</p>
+      <h2>Information you share</h2>
+      <p>When you submit an enquiry, we receive the details you provide, which may include your name, phone number, email address, city, project requirements, budget, and any reference images you attach.</p>
+      <h2>How we use it</h2>
+      <p>We use this information to understand your project, respond to your enquiry, discuss design and pricing, and provide related customer service. Please avoid including sensitive personal information in your enquiry or reference images.</p>
+      <h2>Service providers and external links</h2>
+      <p>Enquiry form submissions and attachments are sent to Basin, our form processing provider, so we can receive and respond to your request. Their handling of your information is also subject to their own privacy terms. If you choose to contact us through WhatsApp, that interaction is handled by WhatsApp under its privacy policy.</p>
+      <h2>Storage and security</h2>
+      <p>We keep enquiry information only for as long as it is reasonably needed to follow up on your request, manage our customer relationship, and meet applicable legal obligations. We take reasonable steps to protect information, but no method of online transmission or storage can be guaranteed completely secure.</p>
+      <h2>Your choices and questions</h2>
+      <p>You may ask us to access, correct, or delete information you have submitted, subject to applicable legal requirements. To make a request or ask a privacy question, please <Link to="/contact">contact us</Link>.</p>
+    </section>
+  </>;
+}
+
 export default function App() {
   usePageTop();
   const location = useLocation();
-  return <PageShell><AnimatePresence mode="wait" initial={false}><motion.div key={location.pathname} className="route-transition" initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.22 }}><Routes location={location}><Route path="/" element={<Home />} /><Route path="/collections" element={<Collections />} /><Route path="/design" element={<Design />} /><Route path="/services" element={<Services />} /><Route path="/projects" element={<Projects />} /><Route path="/about" element={<About />} /><Route path="/contact" element={<Contact />} /><Route path="*" element={<NotFound />} /></Routes></motion.div></AnimatePresence></PageShell>;
+  return <PageShell><AnimatePresence mode="wait" initial={false}><motion.div key={location.pathname} className="route-transition" initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.22 }}><Routes location={location}><Route path="/" element={<Home />} /><Route path="/collections" element={<Collections />} /><Route path="/design" element={<Design />} /><Route path="/services" element={<Services />} /><Route path="/projects" element={<Projects />} /><Route path="/about" element={<About />} /><Route path="/contact" element={<Contact />} /><Route path="/privacy-policy" element={<PrivacyPolicy />} /><Route path="*" element={<NotFound />} /></Routes></motion.div></AnimatePresence></PageShell>;
 }
 
 function NotFound() {
